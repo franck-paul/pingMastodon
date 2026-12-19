@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\pingMastodon;
@@ -99,7 +100,10 @@ class Manage
 
         $settings = My::settings();
 
-        App::backend()->page()->openModule(My::name());
+        App::backend()->page()->openModule(
+            My::name(),
+            App::backend()->page()->jsConfirmClose('ping_mastodon_params')
+        );
 
         echo App::backend()->page()->breadcrumb(
             [
@@ -138,16 +142,16 @@ class Manage
         $i = 0;
         foreach ($references_mode_options_tags as $k => $v) {
             $tagsmodes[] = (new Radio(['pm_tags_mode', 'pm_tags_mode-' . $i], $tags_mode === $k))
-                    ->value($k)
-                    ->label((new Label($v, Label::INSIDE_TEXT_AFTER)));
+                ->value($k)
+                ->label((new Label($v, Label::INSIDE_TEXT_AFTER)));
             ++$i;
         }
 
         $i = 0;
         foreach ($references_mode_options_cats as $k => $v) {
             $catsmodes[] = (new Radio(['pm_cats_mode', 'pm_cats_mode-' . $i], $cats_mode === $k))
-                    ->value($k)
-                    ->label((new Label($v, Label::INSIDE_TEXT_AFTER)));
+                ->value($k)
+                ->label((new Label($v, Label::INSIDE_TEXT_AFTER)));
             ++$i;
         }
 
@@ -162,8 +166,7 @@ class Manage
             App::blog()->getCategories()
         );
 
-        echo
-        (new Form('ping_mastodon_params'))
+        echo (new Form('ping_mastodon_params'))
             ->action(App::backend()->getPageURL())
             ->method('post')
             ->fields([
@@ -272,10 +275,10 @@ class Manage
                 (new Para())->items([
                     (new Submit(['frmsubmit']))
                         ->value(__('Save')),
-                    ... My::hiddenFields(),
+                    ...My::hiddenFields(),
                 ]),
             ])
-        ->render();
+            ->render();
 
         App::backend()->page()->closeModule();
     }
