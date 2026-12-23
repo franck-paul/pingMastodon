@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\pingMastodon;
@@ -43,7 +44,7 @@ class Install
             $settings->put('instance', '', App::blogWorkspace()::NS_STRING, 'Instance URL', false, true);
             $settings->put('token', '', App::blogWorkspace()::NS_STRING, 'App token', false, true);
             $settings->put('prefix', '', App::blogWorkspace()::NS_STRING, 'Status prefix', false, true);
-            $settings->put('visibilty', '', App::blogWorkspace()::NS_STRING, 'Visibility', false, true);
+            $settings->put('visibility', '', App::blogWorkspace()::NS_STRING, 'Visibility', false, true);
             $settings->put('catchphrase', false, App::blogWorkspace()::NS_BOOL, 'Use catchphrase if available', false, true);
             $settings->put('tags', false, App::blogWorkspace()::NS_BOOL, 'Include tags', false, true);
             $settings->put('tags_mode', My::REFS_MODE_CAMELCASE, App::blogWorkspace()::NS_INT, 'Tags conversion mode', false, true);
@@ -52,6 +53,9 @@ class Install
             $settings->put('auto_ping', true, App::blogWorkspace()::NS_BOOL, 'Automatically ping when an entry is first published', false, true);
             $settings->put('only_cat', false, App::blogWorkspace()::NS_BOOL, 'Restrict to one category', false, true);
             $settings->put('only_cat_id', 0, App::blogWorkspace()::NS_INT, 'Restricted category ID', false, true);
+
+            // Remove no longer used parameter (typo)
+            $settings->dropEvery('visibilty', true);
         } catch (Exception $exception) {
             App::error()->add($exception->getMessage());
         }
